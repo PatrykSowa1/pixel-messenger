@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pixel Messenger</title>
+  <meta name="theme-color" content="#0e1116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pixel">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ekran główny: lista pulpitów -->
+  <section id="view-main" class="view">
+    <header class="bar">
+      <div class="title">
+        <h1>Pixel Messenger</h1>
+        <p class="sub"><span id="dev-dot" class="dot"></span><span id="dev-name">—</span></p>
+      </div>
+      <button id="btn-settings" class="icon-btn" aria-label="Ustawienia">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.48.48 0 0 0 13.9 2h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.68 8.47a.49.49 0 0 0 .12.64l2.03 1.58c-.05.31-.08.63-.08.94s.02.63.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.22.37.29.61.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.64l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+      </button>
+    </header>
+
+    <main class="content">
+      <p class="hint">Przeciągnij <span class="hint-grip">⠿</span>, żeby zmienić kolejność na ekranie. Odznacz, żeby pulpit był pomijany.</p>
+      <ul id="pulpit-list" class="list"></ul>
+      <p id="offline-note" class="note hidden">Brak połączenia z serwerem — zmiany zapiszą się, gdy połączenie wróci.</p>
+    </main>
+  </section>
+
+  <!-- Ustawienia -->
+  <section id="view-settings" class="view hidden">
+    <header class="bar">
+      <button id="btn-back" class="icon-btn" aria-label="Wróć">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+      </button>
+      <div class="title"><h1>Ustawienia</h1></div>
+      <span class="icon-btn spacer"></span>
+    </header>
+    <main class="content">
+      <h2>Ekran</h2>
+      <ul id="device-list" class="list"></ul>
+
+      <h2>Połączenie</h2>
+      <div class="card">
+        <p><span id="conn-dot" class="dot"></span><span id="conn-text">—</span></p>
+      </div>
+
+      <h2>Ten telefon</h2>
+      <div class="card">
+        <button id="btn-forget" class="danger">Usuń dostęp z tego telefonu</button>
+      </div>
+      <p class="version">Wersja aplikacji <span id="app-version"></span></p>
+    </main>
+  </section>
+
+  <!-- Brak dostępu -->
+  <section id="view-nokey" class="view hidden">
+    <main class="content center">
+      <div class="big-icon">▦</div>
+      <h1>Pixel Messenger</h1>
+      <p>Ta aplikacja nie ma jeszcze dostępu do ekranu.</p>
+      <p>Zeskanuj kod QR z ekranu albo otwórz link, który dostałeś.</p>
+    </main>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="vendor/mqtt.min.js"></script>
+  <script src="vendor/Sortable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
