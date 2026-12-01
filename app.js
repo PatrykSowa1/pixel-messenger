@@ -3,7 +3,7 @@
 // Łączy się z serwerem MQTT (EMQX) przez szyfrowany WebSocket i wysyła ustawienia do ekranów.
 // Dane dostępu przychodzą w linku / kodzie QR (#h=...&u=...&p=...&e=...) i zostają tylko w tym telefonie.
 
-const APP_VERSION = "0.1.0";
+const APP_VERSION = "0.1.1";
 const STORE_KEY = "pm_access";
 const DEVICE_KEY = "pm_device";
 
@@ -12,8 +12,9 @@ const PULPITS = {
   zegar:   { name: "Zegar i wiadomość", desc: "Główny pulpit: godzina, data, wiadomość" },
   wynik:   { name: "Wynik meczu",       desc: "Herby i wynik ostatniego meczu" },
   zdjecie: { name: "Zdjęcie",           desc: "Ostatnie wysłane zdjęcie" },
+  qr:      { name: "Kod QR",            desc: "Zeskanuj telefonem, żeby otworzyć tę aplikację" },
 };
-const DEFAULT_ORDER = ["zegar", "wynik", "zdjecie"];
+const DEFAULT_ORDER = ["zegar", "wynik", "zdjecie", "qr"];
 
 // Znane ekrany - nazwy przyjazne dla ludzi
 const KNOWN = { "6474": "Ekran niebieski", "6300": "Ekran różowy" };
@@ -32,6 +33,11 @@ const state = {
 // ---------- dostęp (z linku albo z pamięci telefonu) ----------
 
 function readAccess() {
+  // Kod QR z ekranu: sam numer ekranu, np. ".../#6474"
+  if (/^#\d+$/.test(location.hash)) {
+    localStorage.setItem(DEVICE_KEY, location.hash.slice(1));
+    history.replaceState(null, "", location.pathname);
+  }
   const hash = new URLSearchParams(location.hash.slice(1));
   if (hash.get("h") && hash.get("u") && hash.get("p")) {
     const acc = { h: hash.get("h"), u: hash.get("u"), p: hash.get("p") };
